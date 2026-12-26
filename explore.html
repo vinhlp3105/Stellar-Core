@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khám phá | Stellar Core</title>
+  <link rel="stylesheet" href="universe.css">
+</head>
+<body data-page="explore">
+<div id="app" style="display:none">
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 Stellar Core</a>
+    <nav class="nav-links">
+      <a href="index.html">Trang chủ</a>
+      <a href="explore.html" class="active">Khám phá</a>
+      <a href="gallery.html">Ảnh NASA</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="game.html">Star Quest</a>
+    </nav>
+    <div class="user-area">
+      <span id="userName"></span>
+      <button class="btn-outline" onclick="logout()">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>🔭 Khám phá</h1>
+    <p class="lead" id="exploreInfo"></p>
+    <div class="filters">
+      <button class="filter" data-kind="asteroid" onclick="loadExplore('asteroid')">☄️ Thiên thạch</button>
+      <button class="filter" data-kind="planet" onclick="loadExplore('planet')">🪐 Hành tinh</button>
+      <button class="filter" data-kind="star" onclick="loadExplore('star')">⭐ Sao</button>
+    </div>
+    <div id="content" class="grid"><p class="empty">Đang tải...</p></div>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script src="universe.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stellar Core - Trang chủ</title>
+  <link rel="stylesheet" href="universe.css">
+</head>
+<body data-page="home">
+<div id="app" style="display:none">
+
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 Stellar Core</a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Trang chủ</a>
+      <a href="explore.html">Khám phá</a>
+      <a href="gallery.html">Ảnh NASA</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="game.html">Star Quest</a>
+    </nav>
+    <div class="user-area">
+      <span id="userName"></span>
+      <button class="btn-outline" onclick="logout()">Đăng xuất</button>
+    </div>
+  </header>
+
+  <!-- Giới thiệu -->
+  <section class="hero">
+    <h1>Khám phá <span>Vũ trụ</span> bao la</h1>
+    <p>Dữ liệu thật từ NASA: xem ảnh thiên văn mỗi ngày, tra cứu thiên thạch, hành tinh, sao và thử sức với quiz.</p>
+    <div class="hero-buttons">
+      <a class="btn-big" href="explore.html">Bắt đầu khám phá →</a>
+      <a class="btn-big btn-light" href="quiz.html">Thử sức với Quiz</a>
+    </div>
+  </section>
+
+  <!-- Ảnh thiên văn hôm nay (lấy từ NASA API) -->
+  <section id="apod"><p class="empty">Đang tải ảnh từ NASA...</p></section>
+
+  <!-- Các chức năng (bấm để sang từng trang) -->
+  <section class="section">
+    <h2>Bạn có thể làm gì?</h2>
+    <div class="grid">
+      <a class="card" href="explore.html">
+        <div class="emoji">🪐</div>
+        <h3>Khám phá</h3>
+        <p>Tra cứu thiên thạch, hành tinh ngoài Hệ Mặt Trời và những ngôi sao gần Trái Đất, với số liệu thật từ NASA.</p>
+      </a>
+      <a class="card" href="gallery.html">
+        <div class="emoji">📸</div>
+        <h3>Ảnh NASA</h3>
+        <p>Ngắm những bức ảnh thiên văn tuyệt đẹp từ kho ảnh của NASA.</p>
+      </a>
+      <a class="card" href="quiz.html">
+        <div class="emoji">⚡</div>
+        <h3>Quiz</h3>
+        <p>Trả lời câu hỏi được tạo từ số liệu thật, xem đáp án đúng sai và tính điểm.</p>
+      </a>
+      <a class="card" href="game.html">
+        <div class="emoji">🎮</div>
+        <h3>Star Quest</h3>
+        <p>Cây kỹ năng: vượt qua từng màn từ Trái Đất ra tận vũ trụ, đủ 3 sao thì mở màn tiếp theo.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Cách dùng -->
+  <section class="section">
+    <h2>Cách hoạt động</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><h3>Chọn nội dung</h3><p>Xem thiên thạch, hành tinh, sao hoặc ảnh thiên văn bạn thích.</p></div>
+      <div class="step"><span>2</span><h3>Tìm hiểu</h3><p>Đọc số liệu thật lấy trực tiếp từ API.</p></div>
+      <div class="step"><span>3</span><h3>Thử thách bản thân</h3><p>Làm quiz để kiểm tra mình nhớ được bao nhiêu.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">© 2026 Stellar Core - Dự án học tập</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script src="universe.js"></script>
+</body>
+</html>

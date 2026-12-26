@@ -1,0 +1,590 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: #e8ecff;
+  background: radial-gradient(circle at 20% 10%, #1b2250, #0a0d24 60%, #05060f);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ----- Thanh menu ----- */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 28px;
+  background: rgba(10, 13, 36, 0.85);
+  border-bottom: 1px solid #263066;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffd36b;
+}
+
+.nav-links {
+  display: flex;
+  gap: 6px;
+}
+
+.nav-links a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #b9c3f5;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  background: #263066;
+  color: white;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.btn, .btn-big, .btn-outline {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  background: #5b7cff;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn:hover, .btn-big:hover {
+  background: #4263eb;
+}
+
+.btn-big {
+  padding: 14px 26px;
+  font-size: 17px;
+}
+
+.btn-light {
+  background: #263066;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #5b7cff;
+  color: #b9c3f5;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+
+h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-bottom: 16px;
+}
+
+.lead {
+  font-size: 18px;
+  color: #c6cdf5;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.empty {
+  color: #9aa6e0;
+  padding: 20px 0;
+}
+
+/* ----- Trang chủ ----- */
+.hero {
+  text-align: center;
+  padding: 70px 20px 40px;
+}
+
+.hero h1 {
+  font-size: 44px;
+}
+
+.hero h1 span {
+  color: #ffd36b;
+}
+
+.hero p {
+  max-width: 640px;
+  margin: 16px auto 26px;
+  color: #c6cdf5;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.fact-box {
+  max-width: 640px;
+  margin: 30px auto;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #151b45;
+  border: 1px solid #263066;
+  line-height: 1.5;
+}
+
+.fact-box small {
+  color: #ffd36b;
+  font-weight: bold;
+}
+
+/* ----- Danh sách thẻ chủ đề ----- */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin: 16px 0 20px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #5b7cff;
+  background: transparent;
+  color: #b9c3f5;
+  cursor: pointer;
+}
+
+.filter.on {
+  background: #5b7cff;
+  color: white;
+}
+
+#content.grid, .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  display: block;
+  padding: 20px;
+  border-radius: 16px;
+  background: #151b45;
+  border: 1px solid #263066;
+  transition: transform .15s, border-color .15s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #5b7cff;
+}
+
+.card .emoji {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: #b9c3f5;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #263066;
+  color: #ffd36b;
+}
+
+/* ----- Trang chi tiết ----- */
+.facts {
+  margin: 12px 0 24px 22px;
+  line-height: 1.8;
+}
+
+.mystery {
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: #2a1f4d;
+  border: 1px solid #6a4fc7;
+  line-height: 1.6;
+}
+
+.mystery b {
+  color: #ffd36b;
+}
+
+/* ----- Quiz ----- */
+.quiz-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 26px;
+  border-radius: 16px;
+  background: #151b45;
+  border: 1px solid #263066;
+  text-align: center;
+}
+
+.quiz-card small {
+  color: #ffd36b;
+}
+
+.quiz-q {
+  font-size: 20px;
+  margin: 12px 0 18px;
+  line-height: 1.4;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  text-align: left;
+  border: 1px solid #263066;
+  background: #0f1438;
+  color: #e8ecff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: #5b7cff;
+}
+
+.option.correct {
+  background: #1c6b3f;
+  border-color: #2fb36b;
+}
+
+.option.wrong {
+  background: #7a2430;
+  border-color: #e0475b;
+}
+
+.quiz-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.score-big {
+  font-size: 64px;
+  font-weight: bold;
+  color: #ffd36b;
+  margin: 14px 0 20px;
+}
+
+.footer {
+  text-align: center;
+  color: #7e8ac4;
+  padding: 30px;
+  font-size: 14px;
+}
+
+/* ----- Ảnh NASA (APOD) ----- */
+.apod {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #151b45;
+  border: 1px solid #263066;
+  text-align: left;
+}
+
+.apod img {
+  width: 100%;
+  display: block;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.apod-info {
+  padding: 16px 20px;
+  line-height: 1.5;
+}
+
+.apod-info small {
+  color: #ffd36b;
+}
+
+.apod-info p {
+  color: #c6cdf5;
+  margin-top: 8px;
+}
+
+.note {
+  color: #7e8ac4;
+  font-size: 13px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+#apod {
+  max-width: 760px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+
+#apod h2 {
+  text-align: center;
+}
+
+/* ----- Bảng thông tin hành tinh ----- */
+.info {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  background: #151b45;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.info th, .info td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #263066;
+  text-align: left;
+}
+
+.info th {
+  width: 40%;
+  color: #b9c3f5;
+}
+
+/* ----- Các khối ở trang chủ ----- */
+.section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+.section h2 {
+  text-align: center;
+  margin-bottom: 22px;
+  font-size: 26px;
+}
+
+.card.coming {
+  opacity: 0.6;
+  border-style: dashed;
+  cursor: default;
+}
+
+.card.coming:hover {
+  transform: none;
+  border-color: #263066;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.step {
+  padding: 20px;
+  border-radius: 16px;
+  background: #151b45;
+  border: 1px solid #263066;
+  text-align: center;
+}
+
+.step span {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #5b7cff;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.step h3 {
+  margin-bottom: 6px;
+}
+
+.step p {
+  color: #b9c3f5;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.filter:hover {
+  background: #5b7cff;
+  color: white;
+}
+
+/* ----- Minigame: cây kỹ năng ----- */
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.node {
+  width: 100%;
+  max-width: 440px;
+  text-align: center;
+  padding: 18px;
+  background: #101538;
+  border: 1px solid #263066;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.node:hover {
+  border-color: #ffd36b;
+}
+
+.node.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.node.locked:hover {
+  border-color: #263066;
+}
+
+.node .emoji {
+  font-size: 34px;
+}
+
+.node h3 {
+  margin: 6px 0;
+  color: #ffd36b;
+}
+
+.node p {
+  color: #9aa8d6;
+  font-size: 14px;
+}
+
+.node small {
+  color: #c9d3ff;
+}
+
+.stars {
+  font-size: 24px;
+  margin: 8px 0;
+  text-align: center;
+}
+
+.link {
+  color: #ffd36b;
+  font-size: 18px;
+}
+
+.bar {
+  height: 8px;
+  background: #0a0d24;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  background: #ffd36b;
+}
+
+/* ----- Cấp bậc và bảng xếp hạng ----- */
+.status {
+  margin: 14px 0;
+  padding: 12px 16px;
+  background: #101538;
+  border: 1px solid #263066;
+  border-radius: 12px;
+  color: #c9d3ff;
+  text-align: center;
+}
+
+.status b {
+  color: #ffd36b;
+}
+
+.rank-title {
+  margin: 36px 0 12px;
+  text-align: center;
+  color: #ffd36b;
+}
+
+.rank {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background: #101538;
+  border: 1px solid #263066;
+  border-radius: 12px;
+}
+
+.rank-row.me {
+  border-color: #ffd36b;
+  background: #1b2250;
+}
+
+.rank-row .place {
+  width: 34px;
+  font-size: 20px;
+  text-align: center;
+}
+
+.rank-row .who {
+  flex: 1;
+  font-weight: bold;
+}
+
+.rank-row .who small {
+  display: block;
+  font-weight: normal;
+  color: #9aa8d6;
+}
+
+.rank-row .pts {
+  color: #ffd36b;
+  font-weight: bold;
+}
