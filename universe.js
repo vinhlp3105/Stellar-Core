@@ -2,9 +2,7 @@
 // 1) Thư viện ảnh NASA (images-api.nasa.gov): KHÔNG cần khóa
 // 2) NASA NeoWs (api.nasa.gov): thiên thạch bay gần Trái Đất trong 7 ngày qua
 
-// Khóa NASA. DEMO_KEY dùng được ngay nhưng chỉ khoảng 30 lần/giờ.
-// Khóa riêng miễn phí (1000 lần/giờ): https://api.nasa.gov  -> dán vào giữa 2 dấu ""
-const NASA_KEY = "DEMO_KEY";
+// Khóa NASA_KEY và danh sách ADMIN_UIDS nằm trong file settings.js
 
 function showError(text) {
   let box = $("content");
@@ -49,7 +47,7 @@ function loadAsteroids(done) {
 
   fetch(url)
     .then(function (res) {
-      if (res.status === 429) throw new Error("Hết lượt gọi của DEMO_KEY. Lấy khóa miễn phí tại api.nasa.gov rồi dán vào NASA_KEY");
+      if (res.status === 429) throw new Error("Hết lượt gọi của DEMO_KEY. Lấy khóa miễn phí tại api.nasa.gov rồi dán vào NASA_KEY trong file settings.js");
       if (!res.ok) throw new Error("API trả lỗi " + res.status);
       return res.json();
     })
@@ -207,7 +205,7 @@ function markFilter(kind) {
     if (buttons[i].dataset.kind === kind) buttons[i].classList.add("on");
     else buttons[i].classList.remove("on");
   }
-  $("exploreInfo").textContent = EXPLORE_INFO[kind];
+  if ($("exploreInfo") !== null) $("exploreInfo").textContent = EXPLORE_INFO[kind];
 }
 
 function loadExplore(kind) {
@@ -270,6 +268,14 @@ function loadTopic() {
   const id = params.get("id");
   let kind = params.get("kind");
   if (kind === null) kind = "asteroid";
+
+  // nút quay lại và mục sáng trên thanh menu theo từng loại
+  const backPage = { asteroid: "asteroids.html", planet: "planets.html", star: "stars.html" };
+  $("back").href = backPage[kind];
+  const links = document.querySelectorAll(".nav-links a");
+  for (let i = 0; i < links.length; i++) {
+    if (links[i].getAttribute("href") === backPage[kind]) links[i].classList.add("active");
+  }
 
   if (kind === "asteroid") {
     loadAsteroids(function (list) {
@@ -484,6 +490,11 @@ function totalStars() {
   return sum;
 }
 
+function isAdmin() {
+  if (currentUser === null) return false;
+  return ADMIN_UIDS.indexOf(currentUser.uid) !== -1;
+}
+
 // tên hiển thị trên bảng xếp hạng (không dùng email để giữ riêng tư)
 function playerName() {
   if (currentUser.displayName) return currentUser.displayName;
@@ -582,8 +593,9 @@ function starsFor(score) {
 
 // màn n đã mở chưa? (màn 1 luôn mở; các màn sau cần 3 sao ở màn trước; màn 4, 5 chưa có dữ liệu)
 function isOpen(n) {
+  if (n > 2) return false;           // màn 4, 5 chưa có dữ liệu (cả admin cũng chưa chơi được)
+  if (isAdmin()) return true;        // admin mở được mọi màn
   if (n === 0) return true;
-  if (n > 2) return false;
   return stars[n - 1] === 3;
 }
 
@@ -733,6 +745,9 @@ function drawTree() {
   let html = `<p class="lead">Mỗi màn có ${TOTAL_Q} câu hỏi tạo từ số liệu thật.
     Đúng từ 60% được 1 sao, từ 80% được 2 sao, đúng hết (${TOTAL_Q}/${TOTAL_Q}) được 3 sao và mở màn tiếp theo.</p>
     <div class="status">Cấp bậc: <b>${rankTitle(totalStars())}</b> · Tổng sao: <b>⭐ ${totalStars()}</b></div>`;
+  if (isAdmin()) {
+    html += '<p class="note">🛡️ Chế độ Admin: mở mọi màn để thử. Kết quả chơi sẽ không được lưu và không lên bảng xếp hạng.</p>';
+  }
   if (currentUser === null) {
     html += '<p class="note">Bạn đang chơi ở chế độ Khách: sao chỉ lưu trên máy này và không lên bảng xếp hạng. Hãy đăng nhập để lưu lên Firebase.</p>';
   }
@@ -762,7 +777,11 @@ function drawTree() {
     </div>`;
     if (i < LEVELS.length - 1) html += '<div class="link">▼</div>';
   }
-  html += '</div><h2 class="rank-title">🏆 Bảng xếp hạng top 10</h2><div id="rank" class="rank"><p class="empty">Đang tải...</p></div>';
+  html += '</div>';
+  if (currentUser !== null && !isAdmin()) {
+    html += '<p class="note uid">Mã tài khoản của bạn (UID): <b>' + currentUser.uid + "</b></p>";
+  }
+  html += '<h2 class="rank-title">🏆 Bảng xếp hạng top 10</h2><div id="rank" class="rank"><p class="empty">Đang tải...</p></div>';
   $("content").innerHTML = html;
   loadRank();
 }
@@ -833,7 +852,7 @@ function gNext() {
 
 function finishLevel() {
   const earned = starsFor(gScore);
-  if (earned > stars[gLevel]) {
+  if (!isAdmin() && earned > stars[gLevel]) {
     stars[gLevel] = earned;
     saveProgress();
   }
@@ -845,6 +864,8 @@ function finishLevel() {
     if (gLevel < 2) message = "🎉 3 sao! Đã mở màn " + LEVELS[gLevel + 1].name + ".";
     else message = "🎉 3 sao! Màn tiếp theo sẽ sớm ra mắt.";
   }
+
+  if (isAdmin()) message = "🛡️ Chế độ Admin: kết quả này không được lưu.";
 
   $("content").innerHTML = `<div class="quiz-card"><h2>Kết quả màn ${LEVELS[gLevel].name}</h2>
     <div class="score-big">${gScore}/${TOTAL_Q}</div>
@@ -862,6 +883,11 @@ function loadGame() {
     currentUser = user;
     if (user) who = user.uid;
     else who = "guest";
+    if (isAdmin()) {
+      stars = [0, 0, 0, 0, 0]; // admin không dùng tiến trình
+      drawTree();
+      return;
+    }
     loadProgress();
     if (user) loadCloudProgress(drawTree);
     else drawTree();
@@ -873,7 +899,10 @@ function loadGame() {
 // ====================================================
 if (page === "home") loadHome();
 if (page === "gallery") loadGallery("galaxy");
-if (page === "explore") loadExplore("asteroid");
+if (page === "asteroids") loadExplore("asteroid");
+if (page === "planets") loadExplore("planet");
+if (page === "stars") loadExplore("star");
+if (page === "blackholes") loadGallery("black hole");
 if (page === "topic") loadTopic();
 if (page === "uquiz") loadQuiz();
 if (page === "game") loadGame();

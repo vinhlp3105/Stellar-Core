@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hố đen | Stellar Core</title>
+  <link rel="stylesheet" href="universe.css">
+</head>
+<body data-page="blackholes">
+<div id="app" style="display:none">
+  <header class="navbar">
+    <a href="index.html" class="logo">🚀 Stellar Core</a>
+    <nav class="nav-links">
+      <a href="index.html">Trang chủ</a>
+      <a href="asteroids.html">Thiên thạch</a>
+      <a href="planets.html">Hành tinh</a>
+      <a href="stars.html">Sao</a>
+      <a href="blackholes.html" class="active">Hố đen</a>
+      <a href="gallery.html">Ảnh NASA</a>
+      <a href="quiz.html">Quiz</a>
+      <a href="game.html">Star Quest</a>
+    </nav>
+    <div class="user-area">
+      <span id="userName"></span>
+      <button class="btn-outline" onclick="logout()">Đăng xuất</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>🕳️ Hố đen</h1>
+    <p class="lead" id="exploreInfo">Ảnh và mô tả về hố đen từ thư viện ảnh của NASA (phần mô tả gốc bằng tiếng Anh). Chọn một chủ đề để xem 6 ảnh ngẫu nhiên.</p>
+    <div class="filters">
+      <button class="filter" onclick="loadGallery('black hole')">Hố đen</button>
+      <button class="filter" onclick="loadGallery('supermassive black hole')">Hố đen siêu khối lượng</button>
+      <button class="filter" onclick="loadGallery('event horizon telescope')">Chân trời sự kiện</button>
+      <button class="filter" onclick="loadGallery('Sagittarius A*')">Sagittarius A*</button>
+      <button class="filter" onclick="loadGallery('black hole jet')">Tia phun từ hố đen</button>
+    </div>
+    <div id="content"><p class="empty">Đang tải...</p></div>
+  </main>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script src="settings.js"></script>
+<script src="universe.js"></script>
+</body>
+</html>
